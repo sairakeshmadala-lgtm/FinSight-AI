@@ -1,0 +1,11 @@
+﻿pandas==3.1.2
+numpy==2.5.5
+matplotlib==3.11.2
+scikit-learn==1.9.1
+joblib==1.6.0
+fastapi==0.165.2
+uvicorn==0.55.0
+streamlit==1.68.0
+pytest==9.2.0
+httpx==0.29.0
+requests==2.34.2

@@ -1,0 +1,31 @@
+﻿.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.log
+logs/
+finsight.db
+models/
+outputs/
+data/rejected_transactions.csv
+.env
+
+# Database, IDE and environment files
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.env.*
+!.env.example
+
+data/transactions.csv
+
+# Local backup files
+*.backup
+*.backup_*
+*.analytics_backup
