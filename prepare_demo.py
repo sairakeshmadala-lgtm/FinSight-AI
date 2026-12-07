@@ -27,13 +27,18 @@ def main():
         if i == 50:
             amount = 92000
 
+        category = categories[(i - 1) % len(categories)]
+        transaction_type = (
+            "Credit" if category == "Salary" or i % 4 == 0 else "Debit"
+        )
+
         rows.append({
             "transaction_id": f"DEMO{i:04d}",
             "date": (today - timedelta(days=(i - 1) % 14)).isoformat(),
             "customer_id": f"DEMO_CUST_{((i - 1) % 10) + 1:02d}",
             "amount": amount,
-            "transaction_type": "Credit" if i % 4 == 0 else "Debit",
-            "category": categories[(i - 1) % len(categories)]
+            "transaction_type": transaction_type,
+            "category": category
         })
 
     with demo_csv.open("w", newline="", encoding="utf-8") as f:

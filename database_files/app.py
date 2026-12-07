@@ -143,13 +143,6 @@ try:
         if controlled_test_failures:
             st.caption("Controlled test failures are retained in audit history and excluded from operational failure counts.")
 
-        st.subheader("ETL Execution History")
-
-        st.dataframe(
-            etl_history,
-            width="stretch",
-            hide_index=True
-        )
 
         if "duration_seconds" in etl_history.columns:
             st.subheader("ETL Execution Duration Trend")
@@ -249,7 +242,7 @@ def load_etl_logs():
 # =====================================================
 
 st.divider()
-st.header("ETL Execution History & Operational Logs")
+st.header("Latest ETL Run Details & Operational Logs")
 
 history, history_error = load_etl_history()
 etl_logs = load_etl_logs()
@@ -260,32 +253,12 @@ if not history.empty:
 
     st.subheader("Latest ETL Execution")
 
-    m1, m2, m3, m4, m5 = st.columns(5)
+    m1, m2, m3, m4 = st.columns(4)
 
-    m1.metric(
-        "Total ETL Runs",
-        len(history)
-    )
-
-    m2.metric(
-        "Source Records",
-        int(latest["source_rows"])
-    )
-
-    m3.metric(
-        "Valid Records",
-        int(latest["valid_rows"])
-    )
-
-    m4.metric(
-        "Rejected Records",
-        int(latest["rejected_rows"])
-    )
-
-    m5.metric(
-        "Inserted / Updated",
-        int(latest["loaded_rows"])
-    )
+    m1.metric("Source Records", int(latest["source_rows"]))
+    m2.metric("Valid Records", int(latest["valid_rows"]))
+    m3.metric("Rejected Records", int(latest["rejected_rows"]))
+    m4.metric("Inserted / Updated", int(latest["loaded_rows"]))
 
     st.caption(
         f"Latest recorded run: {latest['run_time']}"
