@@ -577,17 +577,17 @@ try:
 
     col1.metric(
         "Total Credit",
-        f"\u20B9{total_credit:,.2f}"
+        f"INR {total_credit:,.2f}"
     )
 
     col2.metric(
         "Total Debit",
-        f"\u20B9{total_debit:,.2f}"
+        f"INR {total_debit:,.2f}"
     )
 
     col3.metric(
         "Net Balance",
-        f"\u20B9{net_balance:,.2f}"
+        f"INR {net_balance:,.2f}"
     )
 
     col4.metric(
