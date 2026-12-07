@@ -29,3 +29,5 @@ data/transactions.csv
 *.backup
 *.backup_*
 *.analytics_backup
+
+data/finsight_demo_transactions.csv
